@@ -1,7 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import type { Link } from "../../../types/navbarTypes";
-import Switch from "../../switch";
 
 const links: Link[] = [
   {
@@ -16,23 +15,25 @@ const links: Link[] = [
 
 function UserNavbar() {
   return (
-   <>
-    <div className="mx-auto bg-red-500 flex w-[75%] items-end justify-between">
-      <div className="italic text-3xl leading-none">Qala Divari</div>
+    <div className="border-b-indigo-200 shadow-lg p-4">
+      <div className="w-[75%] flex items-center justify-between">
+        <div className="italic text-xl"><NavLink to={"/"}>Qala Divari</NavLink></div>
 
-      <nav className="flex items-center gap-8 text-lg">
-        {links.map((link: Link) => (
-          <NavLink key={link.path} to={link.path} className="block">
-            {link.name}
-          </NavLink>
-        ))}
-      </nav>
+        <nav className="flex gap-4">
+          {links.map((link: Link) => (
+            <NavLink key={link.path} to={link.path} className="block">
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
 
-      <div className="w-auto ">
-       salam
+        <div className="">
+          <button className="bg-olive-300 hover:bg-olive-700 text-black hover:text-white p-1 transition-colors duration-300">
+            <NavLink to={"locations"}>Locations</NavLink>
+          </button>
+        </div>
       </div>
     </div>
-   </>
   );
 }
 
